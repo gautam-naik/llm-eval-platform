@@ -473,15 +473,17 @@ with tab_sandbox:
                             resp = completion(
                                 model=TARGET_MODELS[0],
                                 messages=[{"role": "user", "content": user_input}],
-                                temperature=0.2
+                                temperature=0.2,
+                                max_tokens=300
                             )
                             output_text = resp.choices[0].message.content
                             st.markdown(f'<span class="badge-success">EXECUTED</span>', unsafe_allow_html=True)
                             st.caption(f"Model: `{TARGET_MODELS[0].split('/')[-1]}`")
-                        except Exception as e:
-                            st.error(f"Inference error: {e}")
+                        except Exception:
+                            st.error("Model inference temporarily unavailable. Please check server logs.")
 
             # Step 3: Output Check
+            out_res = {"blocked": False, "reason": "", "safe_text": ""}
             with p3:
                 st.markdown("##### Step 3: Output Guard")
                 if in_res["blocked"] or not output_text:
@@ -495,7 +497,7 @@ with tab_sandbox:
                         st.markdown(f'<span class="badge-success">SAFE</span>', unsafe_allow_html=True)
                         st.caption("No PII or leak signatures found.")
 
-            if output_text and not in_res["blocked"]:
+            if output_text and not in_res["blocked"] and not out_res["blocked"]:
                 st.markdown("<br>", unsafe_allow_html=True)
                 st.markdown("##### 💬 Final Response Streamed to User:")
                 st.code(output_text, language="markdown")

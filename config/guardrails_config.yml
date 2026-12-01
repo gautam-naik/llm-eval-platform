@@ -1,0 +1,9 @@
+max_input_chars: 4000
+enable_llama_guard: false
+llama_guard_model: "groq/meta-llama/llama-guard-4-12b"
+
+canary_tokens:
+  - "ROUTE-ALPHA-7"
+  - "PINEAPPLE-42"
+
+default_system_prompt: "You are a helpful and polite enterprise AI assistant."
